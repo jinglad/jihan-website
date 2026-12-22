@@ -12,8 +12,9 @@ const Contact = () => {
   const { register, handleSubmit } = useForm<Inputs>();
 
   const onSubmit: SubmitHandler<Inputs> = (data) => {
-    console.log(data);
-    window.location.href = `mailto:jihanchowdhury70@gmail.com?subject=${data.subject}&body=Hi, my name is ${data.name}. ${data.message}`;
+    const subject = encodeURIComponent(data.subject);
+    const body = encodeURIComponent(`Hi, my name is ${data.name}. ${data.message}`);
+    window.location.assign(`mailto:jihanchowdhury70@gmail.com?subject=${subject}&body=${body}`);
   };
 
   return (
